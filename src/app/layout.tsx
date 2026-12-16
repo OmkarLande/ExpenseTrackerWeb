@@ -1,10 +1,32 @@
 import type { Metadata, Viewport } from 'next';
+import { Bricolage_Grotesque, JetBrains_Mono, Manrope } from 'next/font/google';
 import type { ReactNode } from 'react';
 import '@og-ui/tokens/themes.css';
 import '@og-ui/core/og-ui.css';
 import './globals.css';
 import { OgThemeWrapper } from '@/components/OgThemeWrapper';
 import { SITE } from '@/config/site';
+
+const manrope = Manrope({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-sans',
+  display: 'swap',
+});
+
+const bricolage = Bricolage_Grotesque({
+  subsets: ['latin'],
+  weight: ['600', '700', '800'],
+  variable: '--font-display',
+  display: 'swap',
+});
+
+const mono = JetBrains_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500', '600'],
+  variable: '--font-mono',
+  display: 'swap',
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -56,7 +78,12 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" data-og-theme="clean" suppressHydrationWarning>
+    <html
+      lang="en"
+      data-og-theme="clean"
+      className={`${manrope.variable} ${bricolage.variable} ${mono.variable}`}
+      suppressHydrationWarning
+    >
       <body>
         <a className="skip-link" href="#main">
           Skip to main content

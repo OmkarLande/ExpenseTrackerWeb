@@ -13,8 +13,9 @@ type StatusState =
   | { kind: 'error'; message: string }
   | { kind: 'notice'; message: string };
 
-export function WaitlistForm() {
+export function WaitlistForm({ variant = 'card' }: { variant?: 'hero' | 'card' }) {
   const inputId = useId();
+  const hintId = `${inputId}-hint`;
   const [email, setEmail] = useState('');
   const [honeypot, setHoneypot] = useState('');
   const [fieldError, setFieldError] = useState('');
@@ -84,20 +85,106 @@ export function WaitlistForm() {
 
   const isSubmitting = status.kind === 'submitting';
 
+  const honeypotField = (
+    <div className="sr-hp" aria-hidden="true">
+      <label htmlFor={`${inputId}-company`}>Leave this field empty</label>
+      <input
+        id={`${inputId}-company`}
+        name="company"
+        type="text"
+        tabIndex={-1}
+        autoComplete="off"
+        value={honeypot}
+        onChange={(e) => setHoneypot(e.target.value)}
+      />
+    </div>
+  );
+
+  const feedback = (
+    <>
+      {TESTERS_GROUP_URL ? (
+        <div className="waitlist-actions">
+          <a
+            href={TESTERS_GROUP_URL}
+            className="og-button og-button--ghost"
+            rel="noopener noreferrer"
+          >
+            Join with Google Group
+          </a>
+        </div>
+      ) : null}
+
+      {status.kind === 'success' ? (
+        <Alert variant="success" title="You are on the list">
+          {status.message}
+        </Alert>
+      ) : null}
+
+      {status.kind === 'error' ? (
+        <Alert variant="danger" title="Could not submit" role="alert">
+          {status.message}
+        </Alert>
+      ) : null}
+
+      {status.kind === 'notice' ? (
+        <Alert variant="accent" title="Waitlist status">
+          {status.message}
+        </Alert>
+      ) : null}
+    </>
+  );
+
+  if (variant === 'hero') {
+    return (
+      <form className="hero-waitlist-wrap" onSubmit={handleSubmit} noValidate>
+        {honeypotField}
+        <div className="hero-pill-form">
+          <label htmlFor={inputId} className="sr-only-label">
+            Email address for Finny early testers
+          </label>
+          <input
+            id={inputId}
+            name="email"
+            type="email"
+            inputMode="email"
+            autoComplete="email"
+            placeholder="you@example.com"
+            className="hero-pill-input"
+            aria-invalid={fieldError ? true : undefined}
+            aria-describedby={fieldError ? hintId : undefined}
+            value={email}
+            onChange={(e) => {
+              setEmail(e.target.value);
+              if (fieldError) setFieldError('');
+              if (status.kind !== 'idle') setStatus({ kind: 'idle' });
+            }}
+            required
+          />
+          <Button
+            type="submit"
+            variant="primary"
+            shine
+            loading={isSubmitting}
+            disabled={isSubmitting}
+          >
+            {isSubmitting ? 'Joining…' : 'Join the early testers'}
+          </Button>
+        </div>
+
+        {fieldError ? (
+          <p id={hintId} role="alert" className="og-hint og-hint--error">
+            {fieldError}
+          </p>
+        ) : null}
+
+        {feedback}
+      </form>
+    );
+  }
+
   return (
     <form className="waitlist-form" onSubmit={handleSubmit} noValidate>
-      <div className="sr-hp" aria-hidden="true">
-        <label htmlFor={`${inputId}-company`}>Leave this field empty</label>
-        <input
-          id={`${inputId}-company`}
-          name="company"
-          type="text"
-          tabIndex={-1}
-          autoComplete="off"
-          value={honeypot}
-          onChange={(e) => setHoneypot(e.target.value)}
-        />
-      </div>
+      {honeypotField}
 
       <div className="waitlist-row">
         <Input
@@ -130,35 +217,7 @@ export function WaitlistForm() {
         </Button>
       </div>
 
-      {TESTERS_GROUP_URL ? (
-        <div className="waitlist-actions">
-          <a
-            href={TESTERS_GROUP_URL}
-            className="og-button og-button--ghost"
-            rel="noopener noreferrer"
-          >
-            Join with Google Group
-          </a>
-        </div>
-      ) : null}
-
-      {status.kind === 'success' ? (
-        <Alert variant="success" title="You are on the list">
-          {status.message}
-        </Alert>
-      ) : null}
-
-      {status.kind === 'error' ? (
-        <Alert variant="danger" title="Could not submit" role="alert">
-          {status.message}
-        </Alert>
-      ) : null}
-
-      {status.kind === 'notice' ? (
-        <Alert variant="accent" title="Waitlist status">
-          {status.message}
-        </Alert>
-      ) : null}
+      {feedback}
     </form>
   );
 }

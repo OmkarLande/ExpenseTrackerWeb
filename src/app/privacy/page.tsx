@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { LegalBreadcrumb } from '@/components/LandingWidgets';
 import { SiteFooter } from '@/components/SiteFooter';
 import { SiteHeader } from '@/components/SiteHeader';
 import { SITE } from '@/config/site';
@@ -18,11 +19,26 @@ export default function PrivacyPage() {
       <SiteHeader />
 
       <main id="main" className="page-shell legal-shell">
+        <LegalBreadcrumb page="Privacy policy" />
+
+        <div className="legal-banner">
+          <img
+            src="/icon-192.png"
+            alt="Finny app icon"
+            width={48}
+            height={48}
+            className="brand-mark"
+          />
+          <div>
+            <span className="og-badge og-badge--accent">Google Play &amp; App Privacy</span>
+            <p className="calm-note">
+              Package <code>{SITE.androidPackage}</code> · Last updated 16 December 2026
+            </p>
+          </div>
+        </div>
+
         <article className="og-prose">
           <h1>Finny Privacy Policy</h1>
-          <p>
-            <strong>Last updated:</strong> 16 December 2026
-          </p>
           <p>
             Finny is a personal expense tracker for Android (package{' '}
             <code>{SITE.androidPackage}</code>). This policy describes what the Finny Android app

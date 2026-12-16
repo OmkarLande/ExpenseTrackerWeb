@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { LegalBreadcrumb } from '@/components/LandingWidgets';
 import { SiteFooter } from '@/components/SiteFooter';
 import { SiteHeader } from '@/components/SiteHeader';
 import { SITE } from '@/config/site';
@@ -18,6 +19,24 @@ export default function DeleteAccountPage() {
       <SiteHeader />
 
       <main id="main" className="page-shell legal-shell">
+        <LegalBreadcrumb page="Delete account" />
+
+        <div className="legal-banner">
+          <img
+            src="/icon-192.png"
+            alt="Finny app icon"
+            width={48}
+            height={48}
+            className="brand-mark"
+          />
+          <div>
+            <span className="og-badge og-badge--accent">Account &amp; Data Deletion</span>
+            <p className="calm-note">
+              Package <code>{SITE.androidPackage}</code> · Permanent removal request
+            </p>
+          </div>
+        </div>
+
         <article className="og-prose">
           <h1>Delete your Finny account and data</h1>
           <p>
@@ -33,7 +52,10 @@ export default function DeleteAccountPage() {
             <div className="og-card__body">
               <p>
                 Send an email to{' '}
-                <a href={`mailto:${SITE.supportEmail}?subject=Delete%20my%20Finny%20account`} className="og-link">
+                <a
+                  href={`mailto:${SITE.supportEmail}?subject=Delete%20my%20Finny%20account`}
+                  className="og-link"
+                >
                   {SITE.supportEmail}
                 </a>{' '}
                 from the email address linked to your Finny account with the subject{' '}
