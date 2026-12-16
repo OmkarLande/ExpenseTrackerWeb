@@ -1,7 +1,7 @@
 'use client';
 
 import { useId, useState, type FormEvent } from 'react';
-import { Alert, Button, Input } from '@og-ui/react';
+import { Alert, Button } from '@og-ui/react';
 import { TESTERS_GROUP_URL, WAITLIST_ENDPOINT } from '@/config/site';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -186,35 +186,48 @@ export function WaitlistForm({ variant = 'card' }: { variant?: 'hero' | 'card' }
     <form className="waitlist-form" onSubmit={handleSubmit} noValidate>
       {honeypotField}
 
-      <div className="waitlist-row">
-        <Input
-          id={inputId}
-          name="email"
-          type="email"
-          inputMode="email"
-          autoComplete="email"
-          label="Email address"
-          placeholder="you@example.com"
-          hint="Used only to send your Android closed-test invite."
-          error={fieldError || undefined}
-          required
-          value={email}
-          onChange={(e) => {
-            setEmail(e.target.value);
-            if (fieldError) setFieldError('');
-            if (status.kind !== 'idle') setStatus({ kind: 'idle' });
-          }}
-        />
+      <div className="og-field waitlist-field">
+        <label htmlFor={inputId} className="og-label og-label--required">
+          Email address
+        </label>
+        <div className="waitlist-input-row">
+          <input
+            id={inputId}
+            name="email"
+            type="email"
+            inputMode="email"
+            autoComplete="email"
+            placeholder="you@example.com"
+            className="og-input waitlist-input"
+            aria-invalid={fieldError ? true : undefined}
+            aria-describedby={hintId}
+            value={email}
+            onChange={(e) => {
+              setEmail(e.target.value);
+              if (fieldError) setFieldError('');
+              if (status.kind !== 'idle') setStatus({ kind: 'idle' });
+            }}
+            required
+          />
 
-        <Button
-          type="submit"
-          variant="primary"
-          size="lg"
-          loading={isSubmitting}
-          disabled={isSubmitting}
+          <Button
+            type="submit"
+            variant="primary"
+            size="lg"
+            className="waitlist-submit"
+            loading={isSubmitting}
+            disabled={isSubmitting}
+          >
+            {isSubmitting ? 'Joining…' : 'Join the early testers'}
+          </Button>
+        </div>
+        <p
+          id={hintId}
+          role={fieldError ? 'alert' : undefined}
+          className={fieldError ? 'og-hint og-hint--error' : 'og-hint'}
         >
-          {isSubmitting ? 'Joining…' : 'Join the early testers'}
-        </Button>
+          {fieldError || 'Used only to send your Android closed-test invite.'}
+        </p>
       </div>
 
       {feedback}

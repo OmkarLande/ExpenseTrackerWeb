@@ -5,7 +5,7 @@ import { SiteHeader } from '@/components/SiteHeader';
 import { SITE } from '@/config/site';
 
 export const metadata: Metadata = {
-  title: 'Finny Privacy Policy',
+  title: 'Privacy — Finny',
   description:
     'How Finny collects, stores, and protects your expense data, email reports, and AI assistant access.',
   alternates: {

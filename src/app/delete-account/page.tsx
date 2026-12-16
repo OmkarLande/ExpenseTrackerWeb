@@ -5,7 +5,7 @@ import { SiteHeader } from '@/components/SiteHeader';
 import { SITE } from '@/config/site';
 
 export const metadata: Metadata = {
-  title: 'Delete Your Finny Account',
+  title: 'Delete Account — Finny',
   description:
     'How to permanently delete your Finny account and all stored expense data, categories, and report schedules.',
   alternates: {

@@ -2,7 +2,6 @@ import {
   CapabilityMarquee,
   FaqAccordion,
   FinnyMcpShowcase,
-  HowItWorksStepper,
 } from '@/components/LandingWidgets';
 import { SiteFooter } from '@/components/SiteFooter';
 import { SiteHeader } from '@/components/SiteHeader';
@@ -39,6 +38,27 @@ const FAQ_JSON_LD = {
   })),
 };
 
+const STEPS = [
+  {
+    num: '01',
+    badge: 'Capture',
+    title: 'Add an expense in seconds',
+    body: 'Tap the Quick Add home-screen widget, use the + button in the app, or tell your AI assistant.',
+  },
+  {
+    num: '02',
+    badge: 'Clarity',
+    title: 'See where the month went',
+    body: 'View your Total Balance card, recent items, custom categories, and weekly, monthly, or yearly trends.',
+  },
+  {
+    num: '03',
+    badge: 'Automate',
+    title: 'Get reports in your inbox',
+    body: 'Set automatic weekly, monthly, or yearly email summaries, or send one for any custom date range.',
+  },
+];
+
 function CheckIcon() {
   return (
     <svg
@@ -73,7 +93,7 @@ export default function FinnyLandingPage() {
       <SiteHeader />
 
       <main id="main" className="page-shell">
-        {/* Studio Hero with Above-the-Fold Inline Waitlist */}
+        {/* Asymmetric Split Fintech Hero */}
         <section className="hero-canvas" aria-labelledby="hero-title">
           <div className="hero-grid">
             <div className="hero-copy">
@@ -171,7 +191,7 @@ export default function FinnyLandingPage() {
 
         <CapabilityMarquee />
 
-        {/* Features Bento Grid */}
+        {/* Balanced 2x2 Horizontal Feature Bento Grid */}
         <section id="features" className="og-section" aria-labelledby="features-title">
           <header className="og-section__header">
             <p className="og-section__eyebrow">Features</p>
@@ -180,99 +200,93 @@ export default function FinnyLandingPage() {
             </h2>
           </header>
 
-          <div className="og-bento">
-            <article className="og-card og-spotlight og-bento__item og-bento__item--wide">
-              <div className="bento-media">
-                <figure className="og-frame og-frame--phone">
-                  <img
-                    src="/screens/quick-add-widget.png"
-                    alt="Finny quick add form and Android home-screen widgets"
-                    width={540}
-                    height={1170}
-                    decoding="async"
-                  />
-                </figure>
-              </div>
-              <header className="og-card__header">
+          <div className="finny-bento">
+            <article className="og-card og-spotlight finny-bento-card">
+              <figure className="og-frame og-frame--phone finny-bento-media">
+                <img
+                  src="/screens/quick-add-widget.png"
+                  alt="Finny quick add form and Android home-screen widgets"
+                  width={540}
+                  height={1170}
+                  decoding="async"
+                />
+              </figure>
+              <div className="finny-bento-copy">
                 <span className="og-badge og-badge--accent">Fast capture</span>
-                <h3 className="og-card__title">Quick add &amp; home-screen widgets</h3>
+                <h3 className="og-card__title finny-bento-title">
+                  Quick add &amp; home-screen widgets
+                </h3>
                 <p className="og-card__description">
                   Log an expense or income in seconds from the app or directly from the Quick Add
                   and Month widgets on your Android home screen.
                 </p>
-              </header>
+              </div>
             </article>
 
-            <article className="og-card og-spotlight og-bento__item">
-              <div className="bento-media">
-                <figure className="og-frame og-frame--phone">
-                  <img
-                    src="/screens/categories-monthly.png"
-                    alt="Finny categories and monthly spending trends"
-                    width={540}
-                    height={1170}
-                    decoding="async"
-                  />
-                </figure>
-              </div>
-              <header className="og-card__header">
+            <article className="og-card og-spotlight finny-bento-card">
+              <figure className="og-frame og-frame--phone finny-bento-media">
+                <img
+                  src="/screens/categories-monthly.png"
+                  alt="Finny categories and monthly spending trends"
+                  width={540}
+                  height={1170}
+                  decoding="async"
+                />
+              </figure>
+              <div className="finny-bento-copy">
                 <span className="og-badge">Clarity</span>
-                <h3 className="og-card__title">Categories &amp; monthly tracking</h3>
+                <h3 className="og-card__title finny-bento-title">
+                  Categories &amp; monthly tracking
+                </h3>
                 <p className="og-card__description">
                   Use built-in categories or create your own with custom icons, colours, and emoji,
                   and view weekly, monthly, and yearly totals.
                 </p>
-              </header>
+              </div>
             </article>
 
-            <article className="og-card og-spotlight og-bento__item">
-              <div className="bento-media">
-                <figure className="og-frame og-frame--phone">
-                  <img
-                    src="/screens/email-reports.png"
-                    alt="Finny scheduled email reports setup"
-                    width={540}
-                    height={1170}
-                    decoding="async"
-                  />
-                </figure>
-              </div>
-              <header className="og-card__header">
+            <article className="og-card og-spotlight finny-bento-card">
+              <figure className="og-frame og-frame--phone finny-bento-media">
+                <img
+                  src="/screens/email-reports.png"
+                  alt="Finny scheduled email reports setup"
+                  width={540}
+                  height={1170}
+                  decoding="async"
+                />
+              </figure>
+              <div className="finny-bento-copy">
                 <span className="og-badge">Inbox summaries</span>
-                <h3 className="og-card__title">Scheduled reports to your email</h3>
+                <h3 className="og-card__title finny-bento-title">
+                  Scheduled reports to your email
+                </h3>
                 <p className="og-card__description">
                   Schedule weekly, monthly, or yearly summaries with category totals and your top
                   10 expenses and income items.
                 </p>
-              </header>
+              </div>
             </article>
 
-            <article className="og-card og-spotlight og-bento__item bento-full">
-              <div className="og-card__body bento-full-layout">
-                <div className="bento-media" style={{ padding: 0 }}>
-                  <figure className="og-frame og-frame--phone">
-                    <img
-                      src="/screens/ask-ai-mcp.png"
-                      alt="AI assistant connected to Finny MCP answering spending questions"
-                      width={540}
-                      height={1170}
-                      decoding="async"
-                    />
-                  </figure>
-                </div>
-                <div className="bento-full-copy">
-                  <span className="og-badge og-badge--accent" style={{ width: 'fit-content' }}>
-                    Chat with your data
-                  </span>
-                  <h3 className="og-card__title">Ask your AI</h3>
-                  <p className="og-card__description">
-                    Check monthly food totals, inspect categories, email yourself a report, or add
-                    a lunch expense straight from Claude or ChatGPT.
-                  </p>
-                  <div className="prompt-examples">
-                    <code className="prompt-chip">“how much did I spend on food this month?”</code>
-                    <code className="prompt-chip">“add 250 for lunch”</code>
-                  </div>
+            <article className="og-card og-spotlight finny-bento-card">
+              <figure className="og-frame og-frame--phone finny-bento-media">
+                <img
+                  src="/screens/ask-ai-mcp.png"
+                  alt="AI assistant connected to Finny MCP answering spending questions"
+                  width={540}
+                  height={1170}
+                  decoding="async"
+                />
+              </figure>
+              <div className="finny-bento-copy">
+                <span className="og-badge og-badge--accent">Chat with your data</span>
+                <h3 className="og-card__title finny-bento-title">Ask your AI</h3>
+                <p className="og-card__description">
+                  Check monthly food totals, inspect categories, email yourself a report, or add a
+                  lunch expense straight from Claude or ChatGPT.
+                </p>
+                <div className="prompt-examples">
+                  <code className="prompt-chip">“how much did I spend on food this month?”</code>
+                  <code className="prompt-chip">“add 250 for lunch”</code>
                 </div>
               </div>
             </article>
@@ -284,7 +298,7 @@ export default function FinnyLandingPage() {
           <FinnyMcpShowcase />
         </section>
 
-        {/* How it works */}
+        {/* How it works — 3 Numbered Step Cards + Frosted Showcase */}
         <section id="how-it-works" className="og-section" aria-labelledby="how-title">
           <header className="og-section__header">
             <p className="og-section__eyebrow">How it works</p>
@@ -293,24 +307,33 @@ export default function FinnyLandingPage() {
             </h2>
           </header>
 
-          <div className="how-split">
-            <figure className="og-frame editorial-frame">
-              <img
-                src="/finny-editorial.webp"
-                alt="Layered emerald and cream expense cards floating above a matte pedestal"
-                width={960}
-                height={540}
-                loading="lazy"
-                decoding="async"
-              />
-              <figcaption>Plain personal tracking without spreadsheets or bank logins.</figcaption>
-            </figure>
-
-            <HowItWorksStepper />
+          <div className="steps-grid">
+            {STEPS.map((step) => (
+              <article key={step.num} className="og-card step-card">
+                <div className="step-card__top">
+                  <span className="step-num">{step.num}</span>
+                  <span className="og-badge og-badge--accent">{step.badge}</span>
+                </div>
+                <h3 className="og-card__title step-card__title">{step.title}</h3>
+                <p className="og-card__description">{step.body}</p>
+              </article>
+            ))}
           </div>
+
+          <figure className="og-frame editorial-banner">
+            <img
+              src="/finny-editorial.webp"
+              alt="Layered emerald and cream expense cards floating above a matte pedestal"
+              width={960}
+              height={540}
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>Plain personal tracking without spreadsheets or bank logins.</figcaption>
+          </figure>
         </section>
 
-        {/* FAQ */}
+        {/* Centered Single-Column FAQ */}
         <section id="faq" className="og-section" aria-labelledby="faq-title">
           <header className="og-section__header og-section--center">
             <p className="og-section__eyebrow">Questions</p>
@@ -327,7 +350,7 @@ export default function FinnyLandingPage() {
         {/* Final CTA + Waitlist */}
         <section id="waitlist" className="og-section" aria-labelledby="waitlist-title">
           <div className="og-card og-beam waitlist-card">
-            <header className="og-card__header">
+            <header className="og-card__header waitlist-card__header">
               <div className="waitlist-head">
                 <img
                   src="/mascot.webp"
@@ -338,14 +361,14 @@ export default function FinnyLandingPage() {
                   loading="lazy"
                   decoding="async"
                 />
-                <div>
+                <div className="waitlist-head-copy">
                   <span className="og-badge og-badge--accent">Android closed testing</span>
                   <h2 id="waitlist-title" className="og-section__title">
                     Join the Finny early testers.
                   </h2>
                 </div>
               </div>
-              <p className="og-card__description">
+              <p className="og-card__description waitlist-card__lead">
                 Leave your email to get an invite when the next Android testing build opens. Zero
                 spam, zero third-party trackers.
               </p>

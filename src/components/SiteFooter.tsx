@@ -17,7 +17,20 @@ export function SiteFooter() {
               <span className="brand-wordmark">Finny</span>
             </span>
           </strong>
-          <p>Log an expense in seconds. Know where it went.</p>
+          <p>
+            Log an expense in seconds. Know where it went. Built for quick daily tracking, inbox
+            reports, and AI assistants.
+          </p>
+          <p className="footer-byline">
+            by{' '}
+            <a
+              className="og-footer__link"
+              href="https://about.ogom.in/"
+              rel="noopener noreferrer"
+            >
+              Omkar Lande
+            </a>
+          </p>
         </div>
 
         <nav className="og-footer__group" aria-label="App">

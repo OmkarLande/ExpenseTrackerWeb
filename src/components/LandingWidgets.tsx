@@ -8,7 +8,6 @@ import {
   Button,
   CopyField,
   Marquee,
-  Stepper,
   Tabs,
 } from '@og-ui/react';
 import { SITE } from '@/config/site';
@@ -146,32 +145,6 @@ export function FinnyMcpShowcase() {
         </div>
       </div>
     </div>
-  );
-}
-
-export function HowItWorksStepper() {
-  return (
-    <Stepper
-      vertical
-      label="How Finny works"
-      steps={[
-        {
-          status: 'complete',
-          title: 'Add an expense in seconds',
-          meta: 'Tap the Quick Add home-screen widget, use the + button in the app, or tell your AI assistant.',
-        },
-        {
-          status: 'complete',
-          title: 'See where the month went',
-          meta: 'View your Total Balance card, recent items, custom categories, and weekly, monthly, or yearly trends.',
-        },
-        {
-          status: 'complete',
-          title: 'Get reports in your inbox',
-          meta: 'Set automatic weekly, monthly, or yearly email summaries, or send one for any custom date range.',
-        },
-      ]}
-    />
   );
 }
 

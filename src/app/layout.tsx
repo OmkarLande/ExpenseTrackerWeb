@@ -30,7 +30,7 @@ const mono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
-  title: 'Finny — Track expenses in seconds on Android',
+  title: 'Finny',
   description:
     'Log an expense in seconds, see monthly trends, get scheduled email reports, and ask your AI assistant via MCP. Built for Android.',
   alternates: {

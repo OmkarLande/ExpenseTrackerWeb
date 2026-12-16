@@ -3,7 +3,7 @@ import { SiteFooter } from '@/components/SiteFooter';
 import { SiteHeader } from '@/components/SiteHeader';
 
 export const metadata: Metadata = {
-  title: 'Page not found — Finny',
+  title: 'Not Found — Finny',
   description: 'The page you requested could not be found on Finny.',
   robots: {
     index: false,

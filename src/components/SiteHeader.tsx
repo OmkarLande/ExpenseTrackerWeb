@@ -1,5 +1,8 @@
+import { ThemeToggle } from '@/components/ThemeToggle';
+
 const NAV_LINKS = [
   { href: '/#features', label: 'Features' },
+  { href: '/#mcp', label: 'AI & MCP' },
   { href: '/#how-it-works', label: 'How it works' },
   { href: '/#faq', label: 'FAQ' },
   { href: '/privacy/', label: 'Privacy' },
@@ -31,7 +34,8 @@ export function SiteHeader() {
           ))}
         </nav>
         <div className="og-navbar__actions">
-          <a className="og-button og-button--primary og-button--sm" href="/#waitlist">
+          <ThemeToggle />
+          <a className="og-button og-button--primary og-button--sm nav-cta" href="/#waitlist">
             Join the early testers
           </a>
         </div>
