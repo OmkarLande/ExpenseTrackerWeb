@@ -1,0 +1,164 @@
+'use client';
+
+import { useId, useState, type FormEvent } from 'react';
+import { Alert, Button, Input } from '@og-ui/react';
+import { TESTERS_GROUP_URL, WAITLIST_ENDPOINT } from '@/config/site';
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+type StatusState =
+  | { kind: 'idle' }
+  | { kind: 'submitting' }
+  | { kind: 'success'; message: string }
+  | { kind: 'error'; message: string }
+  | { kind: 'notice'; message: string };
+
+export function WaitlistForm() {
+  const inputId = useId();
+  const [email, setEmail] = useState('');
+  const [honeypot, setHoneypot] = useState('');
+  const [fieldError, setFieldError] = useState('');
+  const [status, setStatus] = useState<StatusState>({ kind: 'idle' });
+
+  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+
+    if (honeypot.trim() !== '') {
+      setStatus({
+        kind: 'success',
+        message: 'Thanks! Your request has been noted for early testing.',
+      });
+      return;
+    }
+
+    const trimmed = email.trim();
+    if (!trimmed) {
+      setFieldError('Enter your email address so we can send an invite.');
+      return;
+    }
+    if (!EMAIL_RE.test(trimmed)) {
+      setFieldError('Enter a valid email address, like name@example.com.');
+      return;
+    }
+
+    setFieldError('');
+
+    if (!WAITLIST_ENDPOINT) {
+      setStatus({
+        kind: 'notice',
+        message:
+          'Waitlist submissions are not wired yet. Check back soon or use the testers group link once posted.',
+      });
+      return;
+    }
+
+    setStatus({ kind: 'submitting' });
+
+    try {
+      const res = await fetch(WAITLIST_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ email: trimmed, source: 'finny-landing' }),
+      });
+
+      if (!res.ok) {
+        setStatus({
+          kind: 'error',
+          message: 'Could not save your request right now. Please try again in a moment.',
+        });
+        return;
+      }
+
+      setEmail('');
+      setStatus({
+        kind: 'success',
+        message: 'You are on the early-tester list. We will email you when the next Android slot opens.',
+      });
+    } catch {
+      setStatus({
+        kind: 'error',
+        message: 'Could not reach the waitlist endpoint. Check your connection and try again.',
+      });
+    }
+  }
+
+  const isSubmitting = status.kind === 'submitting';
+
+  return (
+    <form className="waitlist-form" onSubmit={handleSubmit} noValidate>
+      <div className="sr-hp" aria-hidden="true">
+        <label htmlFor={`${inputId}-company`}>Leave this field empty</label>
+        <input
+          id={`${inputId}-company`}
+          name="company"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          value={honeypot}
+          onChange={(e) => setHoneypot(e.target.value)}
+        />
+      </div>
+
+      <div className="waitlist-row">
+        <Input
+          id={inputId}
+          name="email"
+          type="email"
+          inputMode="email"
+          autoComplete="email"
+          label="Email address"
+          placeholder="you@example.com"
+          hint="Used only to send your Android closed-test invite."
+          error={fieldError || undefined}
+          required
+          value={email}
+          onChange={(e) => {
+            setEmail(e.target.value);
+            if (fieldError) setFieldError('');
+            if (status.kind !== 'idle') setStatus({ kind: 'idle' });
+          }}
+        />
+
+        <Button
+          type="submit"
+          variant="primary"
+          size="lg"
+          loading={isSubmitting}
+          disabled={isSubmitting}
+        >
+          {isSubmitting ? 'Joining…' : 'Join the early testers'}
+        </Button>
+      </div>
+
+      {TESTERS_GROUP_URL ? (
+        <div className="waitlist-actions">
+          <a
+            href={TESTERS_GROUP_URL}
+            className="og-button og-button--ghost"
+            rel="noopener noreferrer"
+          >
+            Join with Google Group
+          </a>
+        </div>
+      ) : null}
+
+      {status.kind === 'success' ? (
+        <Alert variant="success" title="You are on the list">
+          {status.message}
+        </Alert>
+      ) : null}
+
+      {status.kind === 'error' ? (
+        <Alert variant="danger" title="Could not submit" role="alert">
+          {status.message}
+        </Alert>
+      ) : null}
+
+      {status.kind === 'notice' ? (
+        <Alert variant="accent" title="Waitlist status">
+          {status.message}
+        </Alert>
+      ) : null}
+    </form>
+  );
+}

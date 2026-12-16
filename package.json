@@ -1,0 +1,25 @@
+{
+  "type": "module",
+  "private": true,
+  "name": "finny-web",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@og-ui/core": "latest",
+    "@og-ui/react": "latest",
+    "@og-ui/tokens": "latest",
+    "next": "latest",
+    "react": "latest",
+    "react-dom": "latest"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "sharp": "^0.34.0",
+    "typescript": "^5.7.0"
+  }
+}
