@@ -31,7 +31,7 @@ Deploy `out/` to any static host:
 
 All public configuration lives in `src/config/site.ts`:
 
-- `WAITLIST_ENDPOINT`: POST URL (e.g. an n8n webhook). Submits JSON `{ "email": "...", "source": "finny-landing" }`. When empty (`""`), the form shows a calm status message without breaking.
+- `WAITLIST_ENDPOINT`: read from `NEXT_PUBLIC_WAITLIST_ENDPOINT` in `.env` (copy `.env.example`). POST URL, e.g. an n8n webhook. Submits JSON `{ "email": "...", "source": "finny-landing" }`. When empty (`""`), the form shows a calm status message without breaking.
 - `TESTERS_GROUP_URL`: Google Group opt-in URL. The "Join with Google Group" link remains hidden until set.
 - `SITE.supportEmail`, `SITE.playStoreUrl`, `SITE.mcpEndpoint`, `SITE.url`: update placeholders before publishing.
 

@@ -1,0 +1,25 @@
+# Serves the static export. TLS is done by the reverse proxy in front of this container.
+{
+	auto_https off
+	admin off
+}
+
+:80 {
+	encode zstd gzip
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		Content-Security-Policy "default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https:; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+	}
+	handle {
+		root * /srv/web
+		try_files {path} {path}/index.html {path}.html
+		file_server
+	}
+	handle_errors {
+		root * /srv/web
+		rewrite * /404.html
+		file_server
+	}
+}

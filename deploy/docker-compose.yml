@@ -1,0 +1,28 @@
+# Finny landing site on VPS 1. Deployed by Veronica (compose mode) from the checkout in
+# /home/deploy/finny-web. The reverse proxy on stack_default routes finny.ogom.in to finny-web:80.
+name: finny-web
+
+services:
+  finny-web:
+    container_name: finny-web
+    build:
+      context: ..
+      args:
+        NEXT_PUBLIC_WAITLIST_ENDPOINT: ${NEXT_PUBLIC_WAITLIST_ENDPOINT:-}
+    image: finny-web:current
+    restart: unless-stopped
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+    command: ["caddy", "run", "--config", "/etc/caddy/Caddyfile", "--adapter", "caddyfile"]
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:80/"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    networks:
+      - stack_default
+
+networks:
+  stack_default:
+    external: true

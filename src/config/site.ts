@@ -1,4 +1,4 @@
-export const WAITLIST_ENDPOINT = ''; // TODO: point at n8n webhook URL
+export const WAITLIST_ENDPOINT = process.env.NEXT_PUBLIC_WAITLIST_ENDPOINT ?? '';
 export const TESTERS_GROUP_URL = ''; // TODO: set Google Group URL for early testers
 
 export const SITE = {
