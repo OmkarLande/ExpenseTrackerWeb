@@ -7,7 +7,7 @@ export function OgThemeWrapper({ children }: { children: ReactNode }) {
   useOgUI();
 
   return (
-    <ThemeProvider theme="clean" mode="auto">
+    <ThemeProvider theme="clean" mode="light">
       {children}
     </ThemeProvider>
   );

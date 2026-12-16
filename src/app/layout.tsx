@@ -70,10 +70,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#F5F3EE' },
-    { media: '(prefers-color-scheme: dark)', color: '#0F1412' },
-  ],
+  themeColor: '#F5F3EE',
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
@@ -81,6 +78,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html
       lang="en"
       data-og-theme="clean"
+      data-og-mode="light"
       className={`${manrope.variable} ${bricolage.variable} ${mono.variable}`}
       suppressHydrationWarning
     >
