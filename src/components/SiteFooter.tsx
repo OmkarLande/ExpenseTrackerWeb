@@ -54,15 +54,15 @@ export function SiteFooter() {
 
         <p className="og-footer__legal">
           Finny for Android · Early testing · No cookies, no ads, no website trackers. Built by{' '}
-          <a className="og-link" href="https://about.ogom.in" rel="noopener noreferrer author">
+          <a className="og-link" href="https://about.ogom.in" target="_blank" rel="noopener noreferrer author">
             Omkar Lande
           </a>
           . Powered by{' '}
-          <a className="og-link" href="https://veronica.ogom.in" rel="noopener noreferrer">
+          <a className="og-link" href="https://veronica.ogom.in" target="_blank" rel="noopener noreferrer">
             Veronica
           </a>
           . Designed by{' '}
-          <a className="og-link" href="https://ui.ogom.in" rel="noopener noreferrer">
+          <a className="og-link" href="https://ui.ogom.in" target="_blank" rel="noopener noreferrer">
             OG UI
           </a>
           .
