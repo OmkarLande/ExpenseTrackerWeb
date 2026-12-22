@@ -21,16 +21,6 @@ export function SiteFooter() {
             Log an expense in seconds. Know where it went. Built for quick daily tracking, inbox
             reports, and AI assistants.
           </p>
-          <p className="footer-byline">
-            by{' '}
-            <a
-              className="og-footer__link"
-              href="https://about.ogom.in/"
-              rel="noopener noreferrer"
-            >
-              Omkar Lande
-            </a>
-          </p>
         </div>
 
         <nav className="og-footer__group" aria-label="App">
@@ -63,7 +53,19 @@ export function SiteFooter() {
         </nav>
 
         <p className="og-footer__legal">
-          Finny for Android · Early testing · No cookies, no ads, no website trackers.
+          Finny for Android · Early testing · No cookies, no ads, no website trackers. Built by{' '}
+          <a className="og-link" href="https://about.ogom.in" rel="noopener noreferrer author">
+            Omkar Lande
+          </a>
+          . Powered by{' '}
+          <a className="og-link" href="https://veronica.ogom.in" rel="noopener noreferrer">
+            Veronica
+          </a>
+          . Designed by{' '}
+          <a className="og-link" href="https://ui.ogom.in" rel="noopener noreferrer">
+            OG UI
+          </a>
+          .
         </p>
       </footer>
     </div>
